@@ -1,0 +1,35 @@
+# Environment variables (NEVER commit these)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv/
+
+# ChromaDB / Vector store data (large binary files)
+data/chroma_db/
+
+# PDF and raw text (large files, can be regenerated)
+*.pdf
+bns_raw.txt
+
+# IDE / OS
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+
+# Ngrok config (contains auth tokens)
+ngrok.yml
