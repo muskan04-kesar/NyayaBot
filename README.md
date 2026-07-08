@@ -6,12 +6,12 @@
 
 ## ✨ Features
 
-- 🗣️ **Multi-Lingual Support** — Works in English, Hindi, Tamil, Marathi, and more
-- 🎙️ **Voice Note Support** — Accepts WhatsApp voice messages and transcribes them using Gemini AI
-- ⚖️ **BNS 2023 RAG Engine** — Retrieves relevant sections of the Bharatiya Nyaya Sanhita using semantic vector search (ChromaDB)
-- 🤖 **Gemini-Powered Responses** — Uses Google Gemini 1.5 Flash to generate clear, human-friendly legal guidance
-- 📱 **WhatsApp Interface** — Deployed via Twilio's WhatsApp API — no app download needed
-- 🚀 **FastAPI Backend** — Lightweight, async server with a clean webhook endpoint
+-  **Multi-Lingual Support** — Works in English, Hindi, Tamil, Marathi, and more
+-  **Voice Note Support** — Accepts WhatsApp voice messages and transcribes them using Gemini AI
+-  **BNS 2023 RAG Engine** — Retrieves relevant sections of the Bharatiya Nyaya Sanhita using semantic vector search (ChromaDB)
+-  **Gemini-Powered Responses** — Uses Google Gemini 1.5 Flash to generate clear, human-friendly legal guidance
+-  **WhatsApp Interface** — Deployed via Twilio's WhatsApp API — no app download needed
+-  **FastAPI Backend** — Lightweight, async server with a clean webhook endpoint
 
 ---
 
