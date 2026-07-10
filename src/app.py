@@ -3,7 +3,8 @@ import requests
 from fastapi import FastAPI, Form, Response, Request
 from fastapi.responses import HTMLResponse
 from src import config, database, legal_bot
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 
 app = FastAPI(title="NyayaBot Legal Assistant Server")
 
@@ -44,17 +45,16 @@ def home():
     """
 
 def transcribe_audio_with_gemini(audio_bytes: bytes, mime_type: str) -> str:
-    """Uses Gemini 1.5 Flash to transcribe audio bytes in their native language."""
+    """Uses Gemini to transcribe audio bytes in their native language."""
     print(f"Transcribing audio with MIME type: {mime_type}...")
-    model = genai.GenerativeModel("gemini-1.5-flash")
-    audio_part = {
-        "mime_type": mime_type,
-        "data": audio_bytes
-    }
+    audio_part = types.Part.from_bytes(data=audio_bytes, mime_type=mime_type)
     prompt = "Transcribe the following audio note exactly into its original spoken language text. Output ONLY the transcription, nothing else."
-    
+
     try:
-        response = model.generate_content([audio_part, prompt])
+        response = legal_bot.client.models.generate_content(
+            model=config.GEMINI_MODEL,
+            contents=[audio_part, prompt],
+        )
         transcription = response.text.strip()
         print(f"Transcription result: {transcription}")
         return transcription
@@ -124,8 +124,13 @@ def whatsapp_webhook(
             
         # 4. Generate response using Gemini
         reply = legal_bot.generate_legal_response(user_query, hits)
+        print(f"Gemini reply (first 200 chars): {reply[:200]}")
 
     # 5. Format response in Twilio XML format (TwiML)
+    # Twilio WhatsApp messages have a 1600 character limit — truncate if needed
+    if len(reply) > 1500:
+        reply = reply[:1497] + "..."
+    
     # We escape XML special characters to avoid breaking the XML structure
     escaped_reply = reply.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     
@@ -136,6 +141,7 @@ def whatsapp_webhook(
     </Message>
 </Response>
 """
+    print(f"Sending TwiML response ({len(escaped_reply)} chars)")
     return Response(content=twiml_response, media_type="application/xml")
 
 if __name__ == "__main__":

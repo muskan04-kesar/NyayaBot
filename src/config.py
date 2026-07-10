@@ -9,8 +9,8 @@ TWILIO_ACCOUNT_SID = os.getenv("TWILIO_ACCOUNT_SID")
 TWILIO_AUTH_TOKEN = os.getenv("TWILIO_AUTH_TOKEN")
 TWILIO_PHONE_NUMBER = os.getenv("TWILIO_PHONE_NUMBER", "whatsapp:+14155238886")
 
-# Free tier model is Gemini 1.5 Flash
-GEMINI_MODEL = "gemini-1.5-flash"
+# Current stable free-tier model (gemini-1.5-flash and gemini-2.0-flash are shut down)
+GEMINI_MODEL = "gemini-2.5-flash"
 
 SYSTEM_INSTRUCTION = """
 You are "NyayaBot", a compassionate, multi-lingual legal assistant designed to help citizens, survivors, and individuals in India understand their rights and the legal procedures under the Bharatiya Nyaya Sanhita (BNS) 2023.
